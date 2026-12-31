@@ -10,12 +10,10 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-[#0B0E11]"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[#08090D]"
     >
       {/* Cinematic Background */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-
-        {/* Original Background Image */}
         <img
           src={heroSphere}
           alt=""
@@ -63,20 +61,18 @@ function Hero() {
             }}
           />
         )}
-
       </div>
 
       {/* Interactive BNB Particle Logo */}
-      <div className="absolute right-6 top-6 z-20 h-[50px] w-[50px] sm:h-[80px] sm:w-[80px] lg:h-[100px] lg:w-[100px]">
+      <div className="absolute right-6 top-28 z-20 h-[50px] w-[50px] sm:h-[80px] sm:w-[80px] lg:h-[100px] lg:w-[100px]">
         <GlowingSphere />
       </div>
 
       {/* Hero Content */}
-      <div className="mx-auto flex min-h-[calc(100svh-80px)] max-w-[1440px] flex-col justify-end px-6 pb-16 pt-40 sm:px-10 lg:px-20 lg:pb-24">
-
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-6 pb-16 pt-40 sm:px-10 lg:px-20 lg:pb-24">
         <motion.div
           initial={{
-            opacity: 0,
+            opacity: reducedMotion ? 1 : 0,
             y: reducedMotion ? 0 : 30,
           }}
           animate={{
@@ -84,9 +80,8 @@ function Hero() {
             y: 0,
           }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-[850px]"
+          className="max-w-[850px]"
         >
-
           {/* Category */}
           <div className="mb-5 flex items-center gap-3">
             <span className="h-px w-8 bg-[#F0B90B]" />
@@ -98,23 +93,22 @@ function Hero() {
 
           {/* Main Heading */}
           <h1 className="text-[clamp(44px,6.5vw,100px)] font-semibold leading-[1.02] tracking-[-0.065em] text-white">
-            Private money.
+            Private treasury.
 
             <span className="block bg-gradient-to-r from-[#FFE39A] via-[#F0B90B] to-[#B87913] bg-clip-text text-transparent">
-              Controlled autonomy.
+              Controlled AI spending.
             </span>
           </h1>
 
           {/* Description */}
           <p className="mt-6 max-w-[570px] text-base leading-relaxed text-[#B7BDC6] sm:text-lg">
-            The confidential treasury platform for autonomous AI agents.
-            Control spending, enforce policies, and manage payments
-            with confidence.
+            Pactora helps you manage payments from autonomous AI agents.
+            Set spending limits, enforce treasury policies, and keep
+            sensitive budget data private.
           </p>
 
           {/* Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-
             <Link
               to="/dashboard"
               className="group inline-flex items-center gap-2 rounded-full bg-[#F0B90B] px-6 py-3.5 text-sm font-semibold text-[#0B0E11] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFD044] hover:shadow-[0_0_35px_rgba(240,185,11,0.3)]"
@@ -130,7 +124,6 @@ function Hero() {
               How It Works
               <ArrowRight size={16} />
             </a>
-
           </div>
         </motion.div>
       </div>

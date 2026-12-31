@@ -1,5 +1,7 @@
 import Navbar from '../components/landing/Navbar'
 import Hero from '../components/landing/Hero'
+import HowItWorks from '../components/landing/HowItWorks'
+import Features from '../components/landing/Features'
 
 function LandingPage() {
   return (
@@ -9,6 +11,8 @@ function LandingPage() {
       <main id="home">
         {/* Hero section coming next */}
         <Hero />
+        <HowItWorks />
+        <Features />
       </main>
     </div>
   )
