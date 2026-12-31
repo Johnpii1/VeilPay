@@ -1,0 +1,111 @@
+.neon-rings-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 550px;
+
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.neon-rings-glow {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    circle,
+    rgba(240, 185, 11, 0.18),
+    rgba(240, 185, 11, 0.04) 45%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.neon-rings-scene {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.neon-circle {
+  position: absolute;
+
+  width: calc(var(--i) * 3.8%);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  border: 2px solid #f0b90b;
+
+  background: transparent;
+
+  transform-style: preserve-3d;
+
+  box-shadow:
+    0 0 8px rgba(240, 185, 11, 0.8),
+    0 0 20px rgba(240, 185, 11, 0.35),
+    inset 0 0 10px rgba(240, 185, 11, 0.5);
+
+  animation:
+    neon-wave 3.5s ease-in-out
+    calc(var(--i) * -0.08s)
+    infinite;
+
+  will-change: transform;
+}
+
+@keyframes neon-wave {
+  0%,
+  100% {
+    transform:
+      rotateX(70deg)
+      translateZ(50px)
+      translateY(0);
+
+    opacity: 0.7;
+  }
+
+  50% {
+    transform:
+      rotateX(70deg)
+      translateZ(50px)
+      translateY(-180px);
+
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .neon-rings-container {
+    height: 380px;
+  }
+
+  .neon-circle {
+    border-width: 1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-circle {
+    animation: none;
+
+    transform:
+      rotateX(70deg)
+      translateZ(50px);
+  }
+}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Wallet, Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import veilpayLogo from '../../assets/veilpay logo.png'
+import pactoraLogo from '../../assets/pactora-logo.png'
 
 const navigation = [
   { name: 'Home', href: '#home' },
@@ -59,34 +59,38 @@ function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 pt-4 sm:px-6">
+    <header className="fixed top-0 left-0 z-50 w-full bg-transparent px-4 pt-3 sm:px-6">
       <nav
         aria-label="Main navigation"
-        className={`mx-auto flex h-[64px] w-full max-w-[1100px] items-center justify-between rounded-2xl border px-4 transition-all duration-500 sm:px-6 ${
+        className={`mx-auto flex h-[60px] w-full max-w-[1600px] items-center justify-between rounded-2xl border px-4 transition-all duration-500 sm:px-6 ${
           scrolled || menuOpen
             ? 'border-[#F0B90B]/25 bg-[#101216]/95 shadow-[0_8px_35px_rgba(0,0,0,0.45)] backdrop-blur-2xl'
             : 'border-transparent bg-transparent shadow-none'
         }`}
       >
-        {/* VeilPay Logo */}
+        {/* Pactora Logo */}
         <Link
           to="/"
           onClick={() => {
             setMenuOpen(false)
             setActiveLink('#home')
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+
+            window.scrollTo({
+              top: 0,
+              behavior: 'smooth',
+            })
           }}
-          className="group flex shrink-0 items-center gap-2"
-          aria-label="VeilPay home"
+          className="group flex shrink-0 items-center"
+          aria-label="Pactora home"
         >
           <img
-            src={veilpayLogo}
-            alt=""
-            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
+            src={pactoraLogo}
+            alt="Pactora logo"
+            className="size-10 scale-125 object-contain transition-transform duration-300 group-hover:scale-135 sm:h-[50px] sm:w-[50px]"
           />
 
-          <span className="text-[22px] font-bold tracking-[-0.06em] text-white">
-            Veil<span className="text-[#F0B90B]">Pay</span>
+          <span className="text-[26px] font-bold tracking-[-0.06em] text-white">
+            Pactora
           </span>
         </Link>
 
@@ -118,7 +122,7 @@ function Navbar() {
               >
                 {highlighted && (
                   <motion.span
-                    layoutId="veilpay-navbar-pill"
+                    layoutId="pactora-navbar-pill"
                     className="absolute inset-0 -z-10 rounded-full border border-[#F0B90B]/20 bg-[#F0B90B]/10"
                     transition={{
                       type: 'spring',
@@ -157,9 +161,9 @@ function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:text-[#F0B90B] md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-transparent text-white transition-colors hover:text-[#F0B90B] md:hidden"
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
