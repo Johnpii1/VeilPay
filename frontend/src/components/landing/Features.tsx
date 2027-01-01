@@ -503,7 +503,7 @@ function Features() {
   return (
     <section
       id="features"
-      className="relative isolate overflow-hidden bg-[#08090D] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-24"
+      className="relative isolate overflow-hidden px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-24"
     >
 
       {/* Background lighting */}

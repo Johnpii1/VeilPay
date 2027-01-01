@@ -8,6 +8,8 @@ const navigation = [
   { name: 'Home', href: '#home' },
   { name: 'How It Works', href: '#how-it-works' },
   { name: 'Features', href: '#features' },
+  { name: 'FAQ', href: '#faq' },
+  { name: 'Docs', href: '/docs' },
 ]
 
 function Navbar() {
