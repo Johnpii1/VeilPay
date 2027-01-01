@@ -100,7 +100,7 @@ function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative isolate overflow-hidden bg-[#08090B] px-5 py-24 text-white sm:px-8 lg:px-12 lg:py-32"
+      className="relative isolate overflow-hidden px-5 py-24 text-white sm:px-8 lg:px-12 lg:py-32"
     >
       {/* Background lighting */}
       <div className="pointer-events-none absolute inset-0 -z-10">

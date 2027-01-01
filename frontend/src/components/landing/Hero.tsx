@@ -10,7 +10,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[#08090D]"
+      className="relative isolate min-h-[100svh] overflow-hidden "
     >
       {/* Cinematic Background */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

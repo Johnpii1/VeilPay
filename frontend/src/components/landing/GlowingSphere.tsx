@@ -1,290 +1,155 @@
 import { useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
 
-type Particle = {
-  x: number
-  y: number
-  homeX: number
-  homeY: number
-  vx: number
-  vy: number
-  size: number
-  opacity: number
-  angle: number
-  distance: number
-  delay: number
-}
-
-function GlowingSphere() {
+export default function GoldSphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const hoveredRef = useRef(false)
-
-  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const container = containerRef.current
-
-    if (!canvas || !container) return
+    if (!canvas) return
 
     const ctx = canvas.getContext('2d')
-
     if (!ctx) return
 
     let animationId = 0
-    let particles: Particle[] = []
     let width = 0
     let height = 0
-    let startTime = performance.now()
+    let visible = true
+    let rotation = 0
+    let lastTime = 0
 
-    const random = (min: number, max: number) => {
-      return Math.random() * (max - min) + min
-    }
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    )
 
-    const createParticles = () => {
-      particles = []
+    const count = 5000
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5))
 
-      const centerX = width / 2
-      const centerY = height / 2
+    const particles = Array.from({ length: count }, (_, i) => {
+      const y = 1 - (i / (count - 1)) * 2
+      const radius = Math.sqrt(1 - y * y)
+      const angle = goldenAngle * i
 
-      const scale = Math.min(width, height) / 100
-
-      const points: number[][] = [
-        // Top diamond
-        [50, 9],
-        [72, 31],
-        [64, 39],
-        [50, 25],
-        [36, 39],
-        [28, 31],
-
-        // Left diamond
-        [12, 50],
-        [23, 39],
-        [34, 50],
-        [23, 61],
-
-        // Center diamond
-        [50, 39],
-        [61, 50],
-        [50, 61],
-        [39, 50],
-
-        // Right diamond
-        [66, 50],
-        [77, 39],
-        [88, 50],
-        [77, 61],
-
-        // Bottom diamond
-        [28, 69],
-        [36, 61],
-        [50, 75],
-        [64, 61],
-        [72, 69],
-        [50, 91],
-      ]
-
-      const polygons = [
-        [0, 1, 2, 3, 4, 5],
-        [6, 7, 8, 9],
-        [10, 11, 12, 13],
-        [14, 15, 16, 17],
-        [18, 19, 20, 21, 22, 23],
-      ]
-
-      const insidePolygon = (
-        x: number,
-        y: number,
-        polygon: number[][]
-      ) => {
-        let inside = false
-
-        for (
-          let i = 0, j = polygon.length - 1;
-          i < polygon.length;
-          j = i++
-        ) {
-          const xi = polygon[i][0]
-          const yi = polygon[i][1]
-          const xj = polygon[j][0]
-          const yj = polygon[j][1]
-
-          const intersect =
-            yi > y !== yj > y &&
-            x < ((xj - xi) * (y - yi)) / (yj - yi) + xi
-
-          if (intersect) inside = !inside
-        }
-
-        return inside
+      return {
+        x: Math.cos(angle) * radius,
+        y,
+        z: Math.sin(angle) * radius,
+        size: 0.5 + (i % 5) * 0.1,
       }
-
-      const shapes = polygons.map((polygon) =>
-        polygon.map((index) => points[index])
-      )
-
-      for (let x = 8; x <= 92; x += 1.65) {
-        for (let y = 8; y <= 92; y += 1.65) {
-          const isInside = shapes.some((shape) =>
-            insidePolygon(x, y, shape)
-          )
-
-          if (!isInside) continue
-
-          const homeX = centerX + (x - 50) * scale
-          const homeY = centerY + (y - 50) * scale
-
-          particles.push({
-            x: homeX,
-            y: homeY,
-            homeX,
-            homeY,
-            vx: 0,
-            vy: 0,
-            size: random(0.65, 1.35) * scale,
-            opacity: random(0.65, 1),
-            angle: Math.atan2(
-              homeY - centerY,
-              homeX - centerX
-            ),
-            distance: random(15, 55) * scale,
-            delay: random(0, 0.25),
-          })
-        }
-      }
-    }
+    })
 
     const resize = () => {
-      const rect = container.getBoundingClientRect()
+      const rect = canvas.getBoundingClientRect()
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
       width = rect.width
       height = rect.height
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-
       canvas.width = width * dpr
       canvas.height = height * dpr
 
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-
-      createParticles()
     }
 
-    const animate = (time: number) => {
-      ctx.clearRect(0, 0, width, height)
-
-      const elapsed = (time - startTime) / 1000
-
-      // Continuous animation cycle
-      const cycle = elapsed % 5
-
-      let scatter = 0
-
-      if (cycle < 0.8) {
-        scatter = 0
-      } else if (cycle < 1.8) {
-        scatter = (cycle - 0.8) / 1
-      } else if (cycle < 2.1) {
-        scatter = 1
-      } else if (cycle < 3.8) {
-        scatter = 1 - (cycle - 2.1) / 1.7
-      } else {
-        scatter = 0
-      }
-
-      if (hoveredRef.current) {
-        scatter = 1
-      }
-
-      if (reducedMotion) {
-        scatter = 0
-      }
-
-      particles.forEach((particle) => {
-        const spread = scatter * particle.distance
-
-        const targetX =
-          particle.homeX +
-          Math.cos(particle.angle) * spread
-
-        const targetY =
-          particle.homeY +
-          Math.sin(particle.angle) * spread
-
-        const spring = scatter > 0.5 ? 0.055 : 0.075
-        const friction = 0.82
-
-        particle.vx += (targetX - particle.x) * spring
-        particle.vy += (targetY - particle.y) * spring
-
-        particle.vx *= friction
-        particle.vy *= friction
-
-        particle.x += particle.vx
-        particle.y += particle.vy
-
-        ctx.beginPath()
-
-        ctx.arc(
-          particle.x,
-          particle.y,
-          particle.size,
-          0,
-          Math.PI * 2
-        )
-
-        ctx.fillStyle = `rgba(240, 185, 11, ${particle.opacity})`
-
-        ctx.shadowBlur = 8
-        ctx.shadowColor = '#F0B90B'
-
-        ctx.fill()
-      })
-
-      ctx.shadowBlur = 0
-
-      animationId = requestAnimationFrame(animate)
-    }
-
+    const resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(canvas)
     resize()
 
-    startTime = performance.now()
+    const draw = (time: number) => {
+      const delta = lastTime
+        ? Math.min((time - lastTime) / 1000, 0.05)
+        : 0
 
-    const observer = new ResizeObserver(resize)
+      lastTime = time
 
-    observer.observe(container)
+      if (!visible) {
+        animationId = requestAnimationFrame(draw)
+        return
+      }
 
-    animationId = requestAnimationFrame(animate)
+      if (!reducedMotion.matches) {
+        rotation += delta * 0.035
+      }
+
+      const radius = Math.min(width, height) * 0.43
+      const centerX = width / 2
+      const centerY = height / 2
+
+      ctx.clearRect(0, 0, width, height)
+
+      // Soft ambient gold lighting
+      const glow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        radius * 0.25,
+        centerX,
+        centerY,
+        radius * 1.2
+      )
+
+      glow.addColorStop(0, 'rgba(240, 185, 11, 0.025)')
+      glow.addColorStop(0.65, 'rgba(240, 185, 11, 0.055)')
+      glow.addColorStop(1, 'rgba(240, 185, 11, 0)')
+
+      ctx.fillStyle = glow
+      ctx.fillRect(0, 0, width, height)
+
+      const cos = Math.cos(rotation)
+      const sin = Math.sin(rotation)
+
+      for (const p of particles) {
+        const x = p.x * cos - p.z * sin
+        const z = p.x * sin + p.z * cos
+
+        // Only show the front surface.
+        if (z < 0) continue
+
+        const px = centerX + x * radius
+        const py = centerY + p.y * radius
+
+        const depth = Math.max(0, z)
+
+        // Soft lighting from the upper left.
+        const light = Math.max(
+          0.15,
+          Math.min(1, 0.65 - p.y * 0.35 - x * 0.15)
+        )
+
+        const opacity = (0.2 + depth * 0.45) * light
+        const size = p.size * (0.8 + depth * 0.3)
+
+        ctx.beginPath()
+        ctx.arc(px, py, size, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(255, 204, 80, ${opacity})`
+        ctx.fill()
+      }
+
+      animationId = requestAnimationFrame(draw)
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+      }
+    )
+
+    visibilityObserver.observe(canvas)
+
+    animationId = requestAnimationFrame(draw)
 
     return () => {
       cancelAnimationFrame(animationId)
-      observer.disconnect()
+      resizeObserver.disconnect()
+      visibilityObserver.disconnect()
     }
-  }, [reducedMotion])
+  }, [])
 
   return (
-    <div
-      ref={containerRef}
-      onMouseEnter={() => {
-        hoveredRef.current = true
-      }}
-      onMouseLeave={() => {
-        hoveredRef.current = false
-      }}
-      className="relative h-full w-full cursor-pointer"
-      aria-label="Animated BNB particle logo"
-    >
+    <div className="relative flex w-full items-center justify-center">
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+        className="aspect-square w-full max-w-[560px]"
       />
     </div>
   )
 }
-
-export default GlowingSphere
